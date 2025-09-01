@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mpenkoni Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .slideshow {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            background-color: #e2e8f0;
+        }
+        .slideshow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .shake-animation {
+            animation: shake 0.8s cubic-bezier(.36,.07,.19,.97) both;
+            transform-origin: center;
+        }
+        
+        
+         .home-button {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.home-button:hover {
+    background-color: #0056b3;
+}  
+
+.btn{
+    padding:20px;
+    text-align:center;
+    
+}
+
+.btn:hover{
+    background:rg
+}
+
+/* Hide all slides by default */
+.slide {display: none;}
+img {vertical-align: middle;}
+
+/* Navigation buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  padding: 16px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 24px;
+  transition: 0.3s;
+  border-radius: 50%;
+  user-select: none;
+  background: rgba(0,0,0,0.4);
+}
+.next {right: 0;}
+.prev:hover, .next:hover {background: rgba(0,0,0,0.7);}
+
+/* Dots */
+.dot {
+  cursor: pointer;
+  height: 15px; width: 15px;
+  margin: 0 4px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background 0.3s;
+}
+.active, .dot:hover {background-color: #717171;}
+
+/* Fade animation */
+.fade {animation: fadeEffect 1.5s;}
+@keyframes fadeEffect {from {opacity: .4} to {opacity: 1}}
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container bg-white rounded-2xl shadow-xl mt-8">
+        <!-- Header Section -->
+        <header class="text-center py-8">
+            <h1 class="text-5xl font-bold text-gray-900 leading-tight">Welcome to Our Website</h1>
+           
+        </header>
+
+        <!-- Product Slideshow Section -->
+        <!-- Image Slideshow Section -->
+<section id="slideshow" style="width:100%; max-width:800px; margin:auto; position:relative;">
+
+  <!-- Slides -->
+  <div class="slide fade">
+    <img src="images/worker.jpeg" style="width:100%; border-radius:12px;">
+  </div>
+
+  <div class="slide fade">
+    <img src="images/mpenkoni drink.jpeg" style="width:100%; border-radius:12px;">
+  </div>
+
+  <div class="slide fade">
+    <img src="images/order.jpeg" style="width:100%; border-radius:12px;">
+  </div>
+
+  <div class="slide fade">
+    <img src="images/soap.jpeg" style="width:100%; border-radius:12px;">
+  </div>
+
+  <!-- Prev/Next Buttons -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+</section>
+
+<!-- Dots -->
+<div style="text-align:center; margin-top:10px;">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+</div>
+
+        
+        
+<section>
+   <div class="btn">
+    <a href="home.html" class="home-button">
+    Go to Home of Mpenkoni
+</a>
+  </div>
+</section>
+
+        <!-- Profile Section -->
+        <section class="mt-12 text-center">
+            <img class="profile-pic mx-auto" src="images/joel.png" alt="Profile Picture of Katongole Joel">
+            <h3 class="text-xl font-semibold mt-4 text-gray-900">Katongole Joel</h3>
+            <p class="text-md mt-2 text-gray-600 italic">"You can do fun just by small projects"</p>
+        </section>
+
+        <!-- WhatsApp Icon Section -->
+        <section class="mt-12 pb-8 text-center">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Get in Touch</h2>
+            <a id="whatsapp-link" href="wa.me/0785455142" target="_blank" class="inline-block">
+                <div id="whatsapp-icon-container" class="bg-green-500 rounded-full p-4 hover:bg-green-600 transition duration-300 transform hover:scale-110 cursor-pointer">
+                    <svg class="w-12 h-12 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                        <path fill="currentColor" d="M380.9 97.1c-13.3-13.4-32.9-20.8-53-20.8h-270.2c-20.1 0-39.7 7.4-53 20.8-13.3 13.4-20.7 32.9-20.7 53v270.2c0 20.1 7.4 39.7 20.7 53 13.3 13.4 32.9 20.8 53 20.8h270.2c20.1 0 39.7-7.4 53-20.8 13.3-13.4 20.7-32.9 20.7-53V150.1c0-20.1-7.4-39.7-20.7-53zm-113.8 288.7c-3.1 3.1-6.8 4.7-10.7 4.7-3.9 0-7.6-1.6-10.7-4.7l-47.5-47.5c-6.2-6.2-6.2-16.4 0-22.6 6.2-6.2 16.4-6.2 22.6 0l36.1 36.1 71.9-71.9c6.2-6.2 16.4-6.2 22.6 0 6.2 6.2 6.2 16.4 0 22.6l-83.3 83.3zM224 416c-106 0-192-86-192-192S118 32 224 32s192 86 192 192-86 192-192 192z"/>
+                    </svg>
+                </div>
+            </a>
+            <p class="text-sm text-gray-500 mt-2">Click to follow Katongole Joel on WhatsApp</p>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slideshowImage = document.getElementById('slideshow-image');
+            const whatsappIconContainer = document.getElementById('whatsapp-icon-container');
+            const whatsappLink = document.getElementById('whatsapp-link');
+
+            // Replace this with Katongole Joel's actual WhatsApp number.
+            // Format: 'https://wa.me/yourphonenumber'
+            // For example: 'https://wa.me/0785455142'
+            const whatsappNumber = "0785455142"; 
+            whatsappLink.href = `https://wa.me/${0785455142}`;
+
+            const images = [
+                "https://placehold.co/900x400/2a4365/ffffff?text=Product+1",
+                "https://placehold.co/900x400/4a5568/ffffff?text=Product+2",
+                "https://placehold.co/900x400/2d3748/ffffff?text=Product+3",
+                "https://placehold.co/900x400/718096/ffffff?text=Product+4"
+            ];
+
+            let currentIndex = 0;
+
+            function updateSlideshow() {
+                currentIndex = (currentIndex + 1) % images.length;
+                slideshowImage.src = images[currentIndex];
+            }
+
+            // Change image every 3 seconds
+            setInterval(updateSlideshow, 3000);
+
+            whatsappIconContainer.addEventListener('click', () => {
+                whatsappIconContainer.classList.add('shake-animation');
+                // Remove the animation class after it completes to allow it to be re-triggered
+                setTimeout(() => {
+                    whatsappIconContainer.classList.remove('shake-animation');
+                }, 800);
+            });
+        });
+        
+        let slideIndex = 1;
+showSlides(slideIndex);
+
+// Next/previous controls
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+// Thumbnail controls
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+
+// Auto slideshow (every 5s)
+setInterval(() => { plusSlides(1); }, 5000);
+        
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mpenkoni Products</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        
+        /* General Styles */
+:root {
+    --primary-color: #6A4527; /* Dark Brown */
+    --secondary-color: #8B5A2B; /* Medium Brown */
+    --accent-color: #A36F49; /* Lighter Brown */
+    --text-color: #333;
+    --light-text-color: #fff;
+    --transparent-brown: rgba(106, 69, 39, 0.9);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Header and Navigation */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    z-index: 1000;
+    transition: background-color 0.3s;
+}
+
+.header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.header .logo a {
+    color: var(--light-text-color);
+    text-decoration: none;
+}
+
+.navbar a {
+    color: var(--light-text-color);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--accent-color);
+}
+
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-icon .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--light-text-color);
+    transition: all 0.3s ease;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    background-color: var(--transparent-brown);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: height 0.5s ease-in-out;
+    z-index: 999;
+}
+
+.mobile-menu.show {
+    height: 100vh;
+}
+
+.mobile-menu a {
+    color: var(--light-text-color);
+    text-decoration: none;
+    font-size: 2rem;
+    padding: 1rem 0;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.mobile-menu.show a {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Sections and Content */
+.section {
+    padding: 5rem 5%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.home-section {
+    background-color: #fff;
+    padding-top: 8rem;
+}
+
+.contact-section {
+    background-color: #f9f9f9;
+}
+
+.contact-section h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.contact-info {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.contact-info p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+/* Animations */
+.content-animation {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.content-animation.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Social Media Icons */
+.social-icons {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 900;
+}
+
+.social-icons a {
+    background-color: var(--secondary-color);
+    color: var(--light-text-color);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.social-icons a:hover {
+    transform: scale(1.1);
+    background-color: var(--accent-color);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 1rem 5%;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        display: none;
+    }
+
+    .menu-icon {
+        display: flex;
+    }
+
+    .header {
+        padding: 1rem 5%;
+    }
+}    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="#home">Mpenkoni Products</a>
+        </div>
+        <div class="menu-icon" id="menu-icon">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <nav class="navbar" id="navbar">
+          <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="gallery.html">Gallery</a>
+        
+        <a href="contact.html">Contact Us</a>
+        <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+        
+        
+  <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="gallery.html">Gallery</a>
+        
+        <a href="contact.html">Contact Us</a>
+        <a href="about.html">About Us</a>
+    </div>
+
+    <main>
+        <section id="home" class="section home-section">
+            <div class="content-animation">
+                <h1>Welcome to Mpenkoni Products</h1>
+                <p>Powering Your Performance</p>
+            </div>
+        </section>
+
+        
+        <section id="contact" class="section contact-section">
+            <div class="content-animation">
+                <h2>Contact Us</h2>
+                <div class="contact-info">
+                    <p>For any inquiries, feel free to reach out to us. We are here to help!</p>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p><strong>Email:</strong> info@mpenkoni.com</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p><strong>Phone:</strong> +256-771-234-567</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p><strong>Address:</strong> 123 Mpenkoni Road, Kampala, Uganda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 Mpenkoni Products. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // Mobile Menu functionality
+    const menuIcon = document.getElementById('menu-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelectorAll('#mobile-menu a');
+
+    menuIcon.addEventListener('click', () => {
+        mobileMenu.classList.toggle('show');
+    });
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('show');
+        });
+    });
+
+    // Content animation on scroll
+    const animatedSections = document.querySelectorAll('.content-animation');
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+    });
+
+    animatedSections.forEach(section => {
+        observer.observe(section);
+    });
+});
+        
+    </script>
+</body>
+</html>
